@@ -1,62 +1,95 @@
-# Reproducible code, source files, and rendered outputs for graphical abstracts
+# Reproducible scientific figures
 
-This repository contains reproducible code, source files, and rendered outputs for graphical abstracts.
+This repository contains reproducible code, source files, and rendered outputs for scientific figures created for publications, research proposals, presentations, and related scientific communication.
 
-Each graphical abstract is stored in its own directory. Each directory contains the code used to generate the figure, the rendered outputs, and a short README describing the figure and manuscript context.
+The repository includes more than one figure type. Figures are therefore organised by purpose rather than treating every visual as a graphical abstract.
 
 ## Repository structure
 
 ```text
-reproducible-graphical-abstracts/
+reproducible-scientific-figures/
 ├── README.md
 ├── LICENSE
-└── Ecoli_ST131_sampling_redundancy_2026/
-    ├── README.md
-    ├── make_graphical_abstract.py
-    ├── st131_graphical_abstract_evidence_calibration.svg
-    ├── st131_graphical_abstract_evidence_calibration.png
-    └── st131_graphical_abstract_evidence_calibration.pdf
+├── graphical_abstracts/
+│   └── Ecoli_ST131_sampling_redundancy_2026/
+│       ├── README.md
+│       ├── make_graphical_abstract.py
+│       ├── st131_graphical_abstract_evidence_calibration.svg
+│       ├── st131_graphical_abstract_evidence_calibration.png
+│       └── st131_graphical_abstract_evidence_calibration.pdf
+└── schematics/
+    └── clinical_bacterial_genomics_hub_spoke/
+        ├── README.md
+        ├── CODE_WALKTHROUGH.md
+        ├── make_figure.py
+        ├── clinical_bacterial_genomics_hub_spoke.svg
+        ├── clinical_bacterial_genomics_hub_spoke.png
+        └── clinical_bacterial_genomics_hub_spoke.pdf
 ```
 
-## How to reproduce a figure
+## Figure categories
 
-Enter the relevant figure directory and run:
+### Graphical abstracts
+
+The `graphical_abstracts/` directory contains figures designed specifically to summarise the central message or analytical framework of a manuscript.
+
+Current graphical abstracts:
+
+- ***Escherichia coli* ST131 sampling redundancy, 2026**
+  - associated manuscript: *Sampling redundancy biases phylogenetic and temporal inference across four decades of drug-resistant Escherichia coli ST131 genomic surveillance*;
+  - directory: `graphical_abstracts/Ecoli_ST131_sampling_redundancy_2026/`.
+
+### Schematics
+
+The `schematics/` directory contains reusable conceptual, workflow, or system figures that are not tied to the graphical-abstract format.
+
+Current schematics:
+
+- **Clinical bacterial genomics hub-and-spoke model**
+  - conceptual model for distributed genomic analysis of cultured clinical bacterial isolates;
+  - shows rapid local sequencing, specialist PHF Science analysis, bidirectional data and interpretation flow, and local action;
+  - directory: `schematics/clinical_bacterial_genomics_hub_spoke/`.
+
+## Reproducing figures
+
+Each figure directory contains its own README describing the figure, dependencies, outputs, and reproduction instructions.
+
+Enter the relevant directory and run its source script. For example:
 
 ```bash
+cd schematics/clinical_bacterial_genomics_hub_spoke
+python make_figure.py
+```
+
+or:
+
+```bash
+cd graphical_abstracts/Ecoli_ST131_sampling_redundancy_2026
 python make_graphical_abstract.py
 ```
 
-The script regenerates the graphical abstract outputs in the same directory.
+Dependencies and output-generation methods can differ between figures, so the README and embedded documentation within each figure directory should be treated as authoritative for that figure.
 
-The SVG is the source-of-truth output. PNG and PDF files are generated from the SVG when the required converters are available.
+## Reproducibility
 
-For full SVG, PNG, and PDF generation, install:
+Where practical, figure directories retain:
 
-```bash
-python -m pip install Pillow CairoSVG
-```
+- the code used to construct the figure;
+- vector and raster outputs;
+- the software environment or tested package versions;
+- explanatory documentation;
+- provenance for data or evidence represented in the figure; and
+- validation checks intended to detect layout or rendering problems.
 
-or, using conda:
+The aim is to preserve both the final visual and the reasoning required to reproduce or adapt it.
 
-```bash
-conda install -c conda-forge pillow cairosvg
-```
+## Reuse
 
-Some scripts include fallback behaviour for restricted computing environments. If optional packages or converters are unavailable, the script will still attempt to generate the SVG and will print instructions for enabling PNG/PDF export.
+Figures may be adapted for later publications, proposals, reports, or presentations where scientifically appropriate.
 
-## Current graphical abstracts
+The preferred approach is to modify the reproducible source code and regenerate the outputs rather than manually altering the rendered image.
 
-### *Escherichia coli* ST131 sampling redundancy, 2026
-
-Directory:
-
-```text
-Ecoli_ST131_sampling_redundancy_2026/
-```
-
-Associated manuscript:
-
-**Sampling redundancy biases phylogenetic and temporal inference across four decades of drug-resistant *Escherichia coli* ST131 genomic surveillance**
+Any scientific scope, evidence limitations, or interpretation constraints documented within an individual figure directory should be preserved when that figure is reused.
 
 ## Licence
 
